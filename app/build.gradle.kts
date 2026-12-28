@@ -13,13 +13,16 @@ android {
         minSdk = 30
         targetSdk = 34
         versionCode = 1
-        versionName = "0.1"
+        versionName = "1.0"
     }
 
     buildTypes {
         release {
             // Personal sideloaded build: signed with the local debug key, but not debuggable.
             signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
 

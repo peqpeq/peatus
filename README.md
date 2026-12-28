@@ -10,6 +10,8 @@ For every stop nearby a city omnibus drives across the old town, with the routes
   <img src="docs/settings.png" width="32%" alt="Language and colour theme">
 </p>
 
+**[Download the APK](https://github.com/peqpeq/peatus/releases/latest)** and allow your browser to install it.
+
 ## Features
 
 - **Where you are:** the nearest stops by GPS, or around any address you type
