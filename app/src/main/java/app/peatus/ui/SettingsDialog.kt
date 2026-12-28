@@ -44,7 +44,8 @@ fun SettingsDialog(onDismiss: () -> Unit) {
         ) {
             Heading(text.languageHeading)
             Lang.entries.forEach {
-                Choice(it.texts.language, chosen = it == Langs.current) { Langs.choose(context, it) }
+                // Each language is named in its own face: the blackletter has no Cyrillic.
+                Choice(it.texts.language, chosen = it == Langs.current, lang = it) { Langs.choose(context, it) }
             }
             Heading(text.lookHeading)
             Look.entries.forEach {
@@ -67,11 +68,11 @@ private fun Heading(title: String) {
 }
 
 @Composable
-private fun Choice(title: String, chosen: Boolean, onClick: () -> Unit) {
+private fun Choice(title: String, chosen: Boolean, lang: Lang = Langs.current, onClick: () -> Unit) {
     val look = Looks.current
     Text(
         (if (chosen) "❖ " else "") + title,
-        style = press(17.sp, if (chosen) look.accent else look.text),
+        style = press(17.sp, if (chosen) look.accent else look.text, lang = lang),
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 7.dp),
     )

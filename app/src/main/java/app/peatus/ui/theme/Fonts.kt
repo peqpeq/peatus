@@ -22,9 +22,10 @@ private val blackletter = FontFamily(Font(R.font.fraktur, FontWeight.Normal))
 
 /** Blackletter looks smaller than the other faces at the same size. */
 private const val BLACKLETTER_SCALE = 1.1f
+private const val HEAD_LINE_HEIGHT = 1.5f
 
-fun press(size: TextUnit, color: Color, bold: Boolean = false): TextStyle {
-    val old = Langs.current == Lang.ET
+fun press(size: TextUnit, color: Color, bold: Boolean = false, lang: Lang = Langs.current): TextStyle {
+    val old = lang == Lang.ET
     return TextStyle(
         fontFamily = if (old) blackletter else newspaper,
         fontSize = if (old) size * BLACKLETTER_SCALE else size,
@@ -38,6 +39,8 @@ fun head(size: TextUnit, color: Color): TextStyle {
     return TextStyle(
         fontFamily = if (old) blackletter else russianHead,
         fontSize = if (old) size * BLACKLETTER_SCALE else size,
+        // These faces rise high above the line, and the default line height cuts them off.
+        lineHeight = size * HEAD_LINE_HEIGHT,
         color = color,
     )
 }

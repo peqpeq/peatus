@@ -4,6 +4,12 @@ Live Tallinn departures around you, on picture postcards from the Russian Empire
 
 For every stop nearby a city omnibus drives across the old town, with the routes and the minutes left underneath.
 
+<p>
+  <img src="docs/russian.png" width="32%" alt="Stops around an address, in pre-1918 Russian">
+  <img src="docs/estonian.png" width="32%" alt="The same board in old Estonian spelling">
+  <img src="docs/settings.png" width="32%" alt="Language and colour theme">
+</p>
+
 ## Features
 
 - **Where you are:** the nearest stops by GPS, or around any address you type
