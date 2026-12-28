@@ -8,11 +8,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import app.peatus.R
 
-/** Newspaper face for the Russian small text. */
-private val newspaper = FontFamily(
-    Font(R.font.old_standard, FontWeight.Normal),
-    Font(R.font.old_standard_bold, FontWeight.Bold),
-)
+/** Book face for the Russian small text; it has one weight, so bold is synthesised. */
+private val bookFace = FontFamily(Font(R.font.oranienbaum, FontWeight.Normal))
 
 /** Old Russian display face for the Russian headings and stop names. */
 private val russianHead = FontFamily(Font(R.font.ruslan, FontWeight.Normal))
@@ -27,7 +24,7 @@ private const val HEAD_LINE_HEIGHT = 1.5f
 fun press(size: TextUnit, color: Color, bold: Boolean = false, lang: Lang = Langs.current): TextStyle {
     val old = lang == Lang.ET
     return TextStyle(
-        fontFamily = if (old) blackletter else newspaper,
+        fontFamily = if (old) blackletter else bookFace,
         fontSize = if (old) size * BLACKLETTER_SCALE else size,
         color = color,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,

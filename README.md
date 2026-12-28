@@ -55,4 +55,4 @@ The release build is signed with the local debug key: it is meant for your own p
 
 ## License
 
-MIT. The fonts Old Standard, Ruslan Display and UnifrakturMaguntia are under the SIL Open Font License, see [licenses](licenses).
+MIT. The fonts Oranienbaum, Ruslan Display and UnifrakturMaguntia are under the SIL Open Font License, see [licenses](licenses).
